@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Smart Home" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F1F7F9" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0B1418" />
+    <script>
+      // Theme boot: applies a theme chosen in Settings → Appearance before the first paint, so it
+      // never flashes the phone's theme first. Inline, so it costs no request before the first
+      // paint; a Content-Security-Policy allows it by its sha256 hash (docs/architecture.md).
+      // Same storage key and attribute as src/entities/settings/store.ts and src/app/theme.ts.
+      (function () {
+        try {
+          var theme = JSON.parse(localStorage.getItem('sh-settings-v1')).state.theme;
+          if (theme !== 'light' && theme !== 'dark') return;
+          document.documentElement.setAttribute('data-theme', theme);
+          var metas = document.querySelectorAll('meta[name="theme-color"]');
+          var colour = '';
+          for (var i = 0; i < metas.length; i++) if ((metas[i].getAttribute('media') || '').indexOf(theme) !== -1) colour = metas[i].content;
+          if (!colour) return;
+          for (var j = 0; j < metas.length; j++) {
+            metas[j].setAttribute('data-own', metas[j].content); // the app restores it for System
+            metas[j].content = colour;
+          }
+        } catch (e) {
+          /* nothing saved yet: follow the phone */
+        }
+      })();
+    </script>
+    <meta name="description" content="Control your lights, fan and sensors at home." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Smart Home</title>
+    <script type="module" crossorigin src="/assets/index-Bn1iWY-3.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CNSDCb26.css">
+    <link rel="preload" as="font" type="font/woff2" href="/assets/plus-jakarta-sans-latin-wght-normal-eXO_dkmS.woff2" crossorigin="">
+  </head>
+  <body>
+    <div id="root">
+      <!-- App outline (src/theme/shell.css): drawn as soon as the stylesheet arrives, so a slow
+           network shows the app's shape instead of a blank page. React replaces it on mount. -->
+      <div class="boot" aria-hidden="true">
+        <div class="boot-blob boot-blob1"></div>
+        <div class="boot-blob boot-blob2"></div>
+        <div class="boot-head">
+          <div class="sk boot-greeting"></div>
+          <div class="boot-row">
+            <div class="sk boot-title"></div>
+            <div class="sk boot-btn"></div>
+          </div>
+        </div>
+        <div class="boot-nav">
+          <span class="sk"></span><span class="sk"></span><span class="sk boot-mic"></span><span class="sk"></span><span class="sk"></span>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
